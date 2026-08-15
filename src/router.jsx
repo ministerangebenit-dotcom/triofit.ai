@@ -10,6 +10,9 @@ import YourFits from "./pages/YourFits";
 import Memorial from "./pages/Memorial";
 import StoreLogin from "./pages/StoreLogin";
 import StoreConsole from "./pages/StoreConsole";
+import Wardrobe from "./pages/Wardrobe";
+import BodyAssessment from "./pages/BodyAssessment";
+
 
 export default function Router() {
   return (
@@ -25,6 +28,8 @@ export default function Router() {
         <Route path="/memorial" element={<Memorial />} />
         <Route path="/store/login" element={<StoreLogin />} />
         <Route path="/store/console" element={<StoreConsole />} />
+        <Route path="/wardrobe" element={<Wardrobe />} />
+        <Route path="/body-assessment" element={<BodyAssessment />} />
       </Route>
     </Routes>
   );
