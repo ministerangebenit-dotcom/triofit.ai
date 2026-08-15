@@ -8,6 +8,8 @@ import About from "./pages/About";
 import RegisterStore from "./pages/RegisterStore";
 import YourFits from "./pages/YourFits";
 import Memorial from "./pages/Memorial";
+import StoreLogin from "./pages/StoreLogin";
+import StoreConsole from "./pages/StoreConsole";
 
 export default function Router() {
   return (
@@ -21,6 +23,8 @@ export default function Router() {
         <Route path="/register-store" element={<RegisterStore />} />
         <Route path="/yourfits" element={<YourFits />} />
         <Route path="/memorial" element={<Memorial />} />
+        <Route path="/store/login" element={<StoreLogin />} />
+        <Route path="/store/console" element={<StoreConsole />} />
       </Route>
     </Routes>
   );
