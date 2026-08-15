@@ -9,6 +9,10 @@ import analysisRoutes from "./routes/analysis.js";
 import templateRoutes from "./routes/templates.js";
 import analyticsRoutes from "./routes/analytics.js";
 import { supabase } from "./lib/supabase.js";   // adjust path if yours is different
+import storeRoutes from "./routes/stores.js";
+// ... alongside your other route imports
+app.use("/api", storeRoutes);
+
 
 dotenv.config();
 
