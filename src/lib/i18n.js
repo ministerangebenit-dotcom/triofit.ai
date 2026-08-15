@@ -105,6 +105,16 @@ export const translations = {
     memorialAboutLabel: "Who he was",
     memorialImpactLabel: "His impact",
     memorialFooter: "This page will remain here for as long as TRIOFIT exists.",
+    wardrobeTitle: "Wardrobe Analysis",
+    wardrobeSubtitle: "Upload a photo of your closet or clothing collection and get an honest read on your style direction.",
+    wardrobeButton: "Analyze my wardrobe",
+    wardrobeResultLabel: "What I see",
+    bodyTitle: "Fit Assessment",
+    bodySubtitle: "Upload a full-body photo for general build and fit guidance. This gives a style read, not exact measurements.",
+    bodyButton: "Get my fit assessment",
+    bodyResultLabel: "Fit notes",
+    menuWardrobe: "Wardrobe Analysis", 
+    menuBody: "Fit Assessment",
   },
 
   fr: {
@@ -213,6 +223,16 @@ export const translations = {
     memorialAboutLabel: "Qui il était",
     memorialImpactLabel: "Son impact",
     memorialFooter: "Cette page restera ici aussi longtemps que TRIOFIT existera.",
+    wardrobeTitle: "Analyse de garde-robe",
+    wardrobeSubtitle: "Téléchargez une photo de votre garde-robe pour une lecture honnête de votre style.",
+    wardrobeButton: "Analyser ma garde-robe",
+    wardrobeResultLabel: "Ce que je vois",
+    bodyTitle: "Évaluation de silhouette",
+    bodySubtitle: "Téléchargez une photo en pied pour des conseils généraux de coupe. Ceci donne une lecture stylistique, pas des mesures exactes.",
+    bodyButton: "Obtenir mon évaluation",
+    bodyResultLabel: "Notes de coupe",
+    menuWardrobe: "Analyse de garde-robe",
+    menuBody: "Évaluation de silhouette",
   },
 };
 
