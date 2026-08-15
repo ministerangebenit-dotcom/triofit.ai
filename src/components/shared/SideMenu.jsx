@@ -51,6 +51,14 @@ export default function SideMenu({ open, onClose, s }) {
               <i className="ti ti-flower" style={{ fontSize: 18 }} />
               {s.menuMemorial}
             </button>
+            <button onClick={() => go("/wardrobe")} style={menuItemStyle}>
+  <i className="ti ti-hanger" style={{ fontSize: 18 }} />
+  {s.menuWardrobe}
+</button>
+<button onClick={() => go("/body-assessment")} style={menuItemStyle}>
+  <i className="ti ti-ruler-2" style={{ fontSize: 18 }} />
+  {s.menuBody}
+</button>
           </motion.div>
         </>
       )}
