@@ -8,15 +8,11 @@ import messageRoutes from "./routes/messages.js";
 import analysisRoutes from "./routes/analysis.js";
 import templateRoutes from "./routes/templates.js";
 import analyticsRoutes from "./routes/analytics.js";
-import { supabase } from "./lib/supabase.js";   
+import { supabase } from "./lib/supabase.js";
 import storeRoutes from "./routes/stores.js";
 // ... alongside your other route imports
-app.use("/api", storeRoutes);
 import visionRoutes from "./routes/vision.js";
 // alongside your other imports
-app.use("/api", visionRoutes);
-
-
 
 dotenv.config();
 
@@ -50,6 +46,8 @@ app.use("/api", messageRoutes);
 app.use("/api", analysisRoutes);
 app.use("/api", templateRoutes);
 app.use("/api", analyticsRoutes);
+app.use("/api", storeRoutes);
+app.use("/api", visionRoutes);
 
 // ── IMAGE UPLOAD (for chat via admin panel) ──
 app.post("/api/upload", upload.single("file"), async (req, res) => {
@@ -73,6 +71,6 @@ app.post("/api/upload", upload.single("file"), async (req, res) => {
 
 app.get("/health", (req, res) => res.json({ ok: true }));
 
-app.listen(process.env.PORT || 3001, () => {
+app.listen(process.env.PORT || 3001, "0.0.0.0", () => {
   console.log("Triofit backend running on port", process.env.PORT || 3001);
 });
