@@ -8,39 +8,20 @@ import messageRoutes from "./routes/messages.js";
 import analysisRoutes from "./routes/analysis.js";
 import templateRoutes from "./routes/templates.js";
 import analyticsRoutes from "./routes/analytics.js";
-import { supabase } from "./lib/supabase.js";
 import storeRoutes from "./routes/stores.js";
-// ... alongside your other route imports
 import visionRoutes from "./routes/vision.js";
-// alongside your other imports
+import { supabase } from "./lib/supabase.js";
 
 dotenv.config();
 
 const app = express();
 const upload = multer({ storage: multer.memoryStorage() });
 
-// ── CORS ──
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      if (!origin) return callback(null, true);
-      if (
-        origin.endsWith(".pages.dev") ||
-        origin === "http://localhost:5173" ||
-        origin === "http://localhost:3000" ||
-        origin === "https://triofit-ai.pages.dev" ||
-        origin.startsWith("file://")     // allows your local admin.html
-      ) {
-        return callback(null, true);
-      }
-      return callback(new Error("Not allowed by CORS"));
-    },
-  })
-);
+app.use(cors({ origin: true }));
 
-app.use(express.json());
+app.use(express.json({ limit: "20mb" }));
+app.use(express.urlencoded({ extended: true, limit: "20mb" }));
 
-// ── ROUTES ──
 app.use("/api", sessionRoutes);
 app.use("/api", messageRoutes);
 app.use("/api", analysisRoutes);
@@ -49,7 +30,6 @@ app.use("/api", analyticsRoutes);
 app.use("/api", storeRoutes);
 app.use("/api", visionRoutes);
 
-// ── IMAGE UPLOAD (for chat via admin panel) ──
 app.post("/api/upload", upload.single("file"), async (req, res) => {
   try {
     const file = req.file;
@@ -74,3 +54,4 @@ app.get("/health", (req, res) => res.json({ ok: true }));
 app.listen(process.env.PORT || 3001, "0.0.0.0", () => {
   console.log("Triofit backend running on port", process.env.PORT || 3001);
 });
+
