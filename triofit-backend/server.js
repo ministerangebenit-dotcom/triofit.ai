@@ -17,11 +17,16 @@ dotenv.config();
 const app = express();
 const upload = multer({ storage: multer.memoryStorage() });
 
+// CORS – allow all origins (fine for debugging, you can tighten later)
 app.use(cors({ origin: true }));
 
+// Body parsers
 app.use(express.json({ limit: "20mb" }));
 app.use(express.urlencoded({ extended: true, limit: "20mb" }));
 
+// ------------------------------------------------------------
+// 1. Mount routes under /api (original behaviour)
+// ------------------------------------------------------------
 app.use("/api", sessionRoutes);
 app.use("/api", messageRoutes);
 app.use("/api", analysisRoutes);
@@ -30,6 +35,21 @@ app.use("/api", analyticsRoutes);
 app.use("/api", storeRoutes);
 app.use("/api", visionRoutes);
 
+// ------------------------------------------------------------
+// 2. ALSO mount routes at root (no /api) to match frontend calls
+//    This makes /messages, /extract, /history/... work.
+// ------------------------------------------------------------
+app.use("/", sessionRoutes);
+app.use("/", messageRoutes);
+app.use("/", analysisRoutes);
+app.use("/", templateRoutes);
+app.use("/", analyticsRoutes);
+app.use("/", storeRoutes);
+app.use("/", visionRoutes);
+
+// ------------------------------------------------------------
+// Upload endpoint (stays under /api because frontend may call it)
+// ------------------------------------------------------------
 app.post("/api/upload", upload.single("file"), async (req, res) => {
   try {
     const file = req.file;
@@ -49,9 +69,10 @@ app.post("/api/upload", upload.single("file"), async (req, res) => {
   }
 });
 
+// Health check – remains accessible at /health
 app.get("/health", (req, res) => res.json({ ok: true }));
 
+// Start server
 app.listen(process.env.PORT || 3001, "0.0.0.0", () => {
   console.log("Triofit backend running on port", process.env.PORT || 3001);
 });
-
