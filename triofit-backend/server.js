@@ -35,23 +35,36 @@ app.get("/history/:userId", async (req, res) => {
       ]
     });
     
-    // TODO: Replace with actual Supabase query
-    // const { data, error } = await supabase
-    //   .from("messages")
-    //   .select("*")
-    //   .eq("user_id", userId)
-    //   .order("created_at", { ascending: true });
-    // 
-    // if (error) throw error;
-    // res.json({ success: true, history: data });
-    
   } catch (error) {
     console.error("❌ History error:", error);
     res.status(500).json({ success: false, error: error.message });
   }
 });
 
-// 2. POST /messages - Send a message and get AI response
+// 2. POST /session - Create or get user session
+app.post("/session", async (req, res) => {
+  try {
+    const { userId, userData } = req.body;
+    console.log(`🔐 Session request for user:`, userId);
+    
+    // TEMPORARY: Return a mock session
+    res.json({
+      success: true,
+      session: {
+        userId: userId,
+        sessionId: `session_${Date.now()}`,
+        createdAt: new Date().toISOString(),
+        expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
+      }
+    });
+    
+  } catch (error) {
+    console.error("❌ Session error:", error);
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// 3. POST /messages - Send a message and get AI response
 app.post("/messages", async (req, res) => {
   try {
     const { message, userId } = req.body;
@@ -64,17 +77,13 @@ app.post("/messages", async (req, res) => {
       timestamp: new Date().toISOString()
     });
     
-    // TODO: Replace with actual Groq API call
-    // const groqResponse = await callGroqAPI(message);
-    // res.json({ success: true, response: groqResponse });
-    
   } catch (error) {
     console.error("❌ Messages error:", error);
     res.status(500).json({ success: false, error: error.message });
   }
 });
 
-// 3. POST /extract - Extract information from user input
+// 4. POST /extract - Extract information from user input
 app.post("/extract", async (req, res) => {
   try {
     const { text, userId } = req.body;
@@ -90,15 +99,13 @@ app.post("/extract", async (req, res) => {
       }
     });
     
-    // TODO: Replace with actual extraction logic
-    
   } catch (error) {
     console.error("❌ Extract error:", error);
     res.status(500).json({ success: false, error: error.message });
   }
 });
 
-// 4. POST /api/upload - Upload files
+// 5. POST /api/upload - Upload files
 app.post("/api/upload", upload.single("file"), async (req, res) => {
   try {
     const file = req.file;
@@ -118,16 +125,17 @@ app.post("/api/upload", upload.single("file"), async (req, res) => {
   }
 });
 
-// 5. GET /health - Health check
+// 6. GET /health - Health check
 app.get("/health", (req, res) => res.json({ ok: true, status: "running" }));
 
-// 6. Root endpoint
+// 7. Root endpoint
 app.get("/", (req, res) => {
   res.json({
     status: "Triofit AI Backend",
     endpoints: [
       "GET  /health",
       "GET  /history/:userId",
+      "POST /session",
       "POST /messages",
       "POST /extract",
       "POST /api/upload"
