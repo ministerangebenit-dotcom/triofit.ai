@@ -2,14 +2,6 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import multer from "multer";
-
-import sessionRoutes from "./routes/session.js";
-import messageRoutes from "./routes/messages.js";
-import analysisRoutes from "./routes/analysis.js";
-import templateRoutes from "./routes/templates.js";
-import analyticsRoutes from "./routes/analytics.js";
-import storeRoutes from "./routes/stores.js";
-import visionRoutes from "./routes/vision.js";
 import { supabase } from "./lib/supabase.js";
 
 dotenv.config();
@@ -17,39 +9,96 @@ dotenv.config();
 const app = express();
 const upload = multer({ storage: multer.memoryStorage() });
 
-// CORS – allow all origins (fine for debugging, you can tighten later)
+// CORS
 app.use(cors({ origin: true }));
 
 // Body parsers
 app.use(express.json({ limit: "20mb" }));
 app.use(express.urlencoded({ extended: true, limit: "20mb" }));
 
-// ------------------------------------------------------------
-// 1. Mount routes under /api (original behaviour)
-// ------------------------------------------------------------
-app.use("/api", sessionRoutes);
-app.use("/api", messageRoutes);
-app.use("/api", analysisRoutes);
-app.use("/api", templateRoutes);
-app.use("/api", analyticsRoutes);
-app.use("/api", storeRoutes);
-app.use("/api", visionRoutes);
+// ============================================================
+// ROUTES THAT YOUR FRONTEND EXPECTS
+// ============================================================
 
-// ------------------------------------------------------------
-// 2. ALSO mount routes at root (no /api) to match frontend calls
-//    This makes /messages, /extract, /history/... work.
-// ------------------------------------------------------------
-app.use("/", sessionRoutes);
-app.use("/", messageRoutes);
-app.use("/", analysisRoutes);
-app.use("/", templateRoutes);
-app.use("/", analyticsRoutes);
-app.use("/", storeRoutes);
-app.use("/", visionRoutes);
+// 1. GET /history/:userId - Get chat history
+app.get("/history/:userId", async (req, res) => {
+  try {
+    const { userId } = req.params;
+    console.log(`📜 Fetching history for user: ${userId}`);
+    
+    // TEMPORARY: Return mock history
+    res.json({
+      success: true,
+      history: [
+        { role: "user", content: "Hello", timestamp: new Date().toISOString() },
+        { role: "assistant", content: "Hi! How can I help?", timestamp: new Date().toISOString() }
+      ]
+    });
+    
+    // TODO: Replace with actual Supabase query
+    // const { data, error } = await supabase
+    //   .from("messages")
+    //   .select("*")
+    //   .eq("user_id", userId)
+    //   .order("created_at", { ascending: true });
+    // 
+    // if (error) throw error;
+    // res.json({ success: true, history: data });
+    
+  } catch (error) {
+    console.error("❌ History error:", error);
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
 
-// ------------------------------------------------------------
-// Upload endpoint (stays under /api because frontend may call it)
-// ------------------------------------------------------------
+// 2. POST /messages - Send a message and get AI response
+app.post("/messages", async (req, res) => {
+  try {
+    const { message, userId } = req.body;
+    console.log(`💬 Message from user ${userId}:`, message);
+    
+    // TEMPORARY: Return a mock AI response
+    res.json({
+      success: true,
+      response: `I received your message: "${message}". This is a placeholder response.`,
+      timestamp: new Date().toISOString()
+    });
+    
+    // TODO: Replace with actual Groq API call
+    // const groqResponse = await callGroqAPI(message);
+    // res.json({ success: true, response: groqResponse });
+    
+  } catch (error) {
+    console.error("❌ Messages error:", error);
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// 3. POST /extract - Extract information from user input
+app.post("/extract", async (req, res) => {
+  try {
+    const { text, userId } = req.body;
+    console.log(`🔍 Extracting from:`, text);
+    
+    // TEMPORARY: Return mock extraction
+    res.json({
+      success: true,
+      extracted: {
+        intent: "general_query",
+        entities: [],
+        sentiment: "neutral"
+      }
+    });
+    
+    // TODO: Replace with actual extraction logic
+    
+  } catch (error) {
+    console.error("❌ Extract error:", error);
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// 4. POST /api/upload - Upload files
 app.post("/api/upload", upload.single("file"), async (req, res) => {
   try {
     const file = req.file;
@@ -69,10 +118,40 @@ app.post("/api/upload", upload.single("file"), async (req, res) => {
   }
 });
 
-// Health check – remains accessible at /health
-app.get("/health", (req, res) => res.json({ ok: true }));
+// 5. GET /health - Health check
+app.get("/health", (req, res) => res.json({ ok: true, status: "running" }));
 
-// Start server
-app.listen(process.env.PORT || 3001, "0.0.0.0", () => {
-  console.log("Triofit backend running on port", process.env.PORT || 3001);
+// 6. Root endpoint
+app.get("/", (req, res) => {
+  res.json({
+    status: "Triofit AI Backend",
+    endpoints: [
+      "GET  /health",
+      "GET  /history/:userId",
+      "POST /messages",
+      "POST /extract",
+      "POST /api/upload"
+    ]
+  });
+});
+
+// ============================================================
+// ERROR HANDLING
+// ============================================================
+app.use((err, req, res, next) => {
+  console.error("❌ Server Error:", err);
+  res.status(500).json({ 
+    success: false, 
+    error: err.message,
+    stack: process.env.NODE_ENV === "development" ? err.stack : undefined
+  });
+});
+
+// ============================================================
+// START SERVER
+// ============================================================
+const PORT = process.env.PORT || 3001;
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`✅ Triofit backend running on port ${PORT}`);
+  console.log(`📍 Health: http://localhost:${PORT}/health`);
 });
