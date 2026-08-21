@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
-const BACKEND = import.meta.env.VITE_BACKEND_URL || "http://localhost:3001/api";
+const BACKEND = import.meta.env.VITE_BACKEND_URL || "https://triofitai-production-1114.up.railway.app";
 
 export default function StoreLogin() {
   const navigate = useNavigate();
