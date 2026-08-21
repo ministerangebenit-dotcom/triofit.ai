@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import axios from "axios";
 import LogoOrb from "./LogoOrb";
 
-const BACKEND = import.meta.env.VITE_BACKEND_URL || "http://localhost:3001/api";
+const BACKEND = import.meta.env.VITE_BACKEND_URL || "https://triofitai-production-1114.up.railway.app:";
 
 export default function PhotoUploadFeature({ endpoint, title, subtitle, buttonLabel, sessionId, lang, resultLabel }) {
   const [preview, setPreview] = useState(null);
