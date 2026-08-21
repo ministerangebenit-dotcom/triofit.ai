@@ -13,7 +13,7 @@ import StreamingText from "../components/chat/StreamingText";
 import { sb } from "../lib/supabase";
 import { useLang, t } from "../lib/i18n";
 
-const BACKEND = import.meta.env.VITE_BACKEND_URL || "http://localhost:3001/api";
+const BACKEND = import.meta.env.VITE_BACKEND_URL || "https://triofitai-production-1114.up.railway.app";
 
 const BLUEPRINT_KEYS = ["confidence", "authority", "trust", "approachability", "styleFit"];
 const BLUEPRINT_COLORS = {
