@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const API_URL = "http://localhost:3001";
+const API_URL = 'https://triofitai-production-1114.up.railway.app';
+Files to Check and Modify
 
 export async function sendChat(messages) {
 
