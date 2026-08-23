@@ -5,8 +5,7 @@ import axios from "axios";
 import LangToggle from "../components/shared/LangToggle";
 import { useLang, t } from "../lib/i18n";
 
-const BACKEND = import.meta.env.VITE_BACKEND_URL || "http://localhost:3001/api";
-
+const BACKEND = import.meta.env.VITE_BACKEND_URL;
 export default function RegisterStore() {
   const navigate = useNavigate();
   const [lang, setLangState] = useState(useLang());
